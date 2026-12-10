@@ -26,6 +26,11 @@
   image.alt = '';
   const label = overlay.querySelector('figcaption');
   stage.insertBefore(overlay, shade);
+  // A real block below the sticky stage provides scrolling room after the zoom.
+  const hold = document.createElement('div');
+  hold.setAttribute('aria-hidden', 'true');
+  reveal.append(hold);
+  reveal.style.paddingBottom = '0';
   let scheduled = false;
 
   function draw() {
@@ -49,17 +54,11 @@
     const origin = stage.getBoundingClientRect();
     const destination = frame.getBoundingClientRect();
     const target = windowBox.getBoundingClientRect();
-    // Show the entire skyline on desktop and the couple-first crop on phones.
-    const initialWidth = phone.matches
-      ? Math.max(width * 2.6, height * ratio * 2.8)
-      : Math.min(width, height * ratio);
+    // Begin on the couple, then interpolate to the uncropped image in the story.
+    const initialWidth = Math.max(width * 2.6, height * ratio * 2.8);
     const initialHeight = initialWidth / ratio;
-    const left = phone.matches
-      ? Math.min(0, Math.max(width - initialWidth, width * .5 - initialWidth * .48))
-      : (width - initialWidth) / 2;
-    const top = phone.matches
-      ? Math.min(0, Math.max(height - initialHeight, height * .44 - initialHeight * .8))
-      : (height - initialHeight) / 2;
+    const left = Math.min(0, Math.max(width - initialWidth, width * .5 - initialWidth * .48));
+    const top = Math.min(0, Math.max(height - initialHeight, height * .44 - initialHeight * .8));
 
     overlay.style.left = px((destination.left - origin.left) * t);
     overlay.style.top = px((destination.top - origin.top) * t);
@@ -86,6 +85,10 @@
 
   function configure() {
     reveal.classList.toggle('scroll-reveal', !motion.matches);
+    hold.hidden = motion.matches;
+    hold.style.height = phone.matches
+      ? 'calc(160px + clamp(18rem, 65svh, 38rem))'
+      : '230px';
     draw();
   }
 
@@ -107,6 +110,7 @@
   });
   addEventListener('scroll', schedule, {passive:true});
   addEventListener('resize', schedule);
+  phone.addEventListener('change', configure);
   motion.addEventListener('change', configure);
   if (document.fonts) document.fonts.ready.then(schedule);
   configure();
