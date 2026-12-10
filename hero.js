@@ -8,6 +8,9 @@ const caption = stage.querySelector('figcaption');
 const intro = stage.querySelector('.intro');
 const shade = stage.querySelector('.shade');
 const button = stage.querySelector('button');
+const slot = stage.querySelector('.photo-slot');
+const story = stage.querySelector('.story-copy');
+const menu = document.querySelector('.mobile-menu');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const distance = 160;
 const mix = (start, end, t) => start + (end - start) * t;
@@ -24,7 +27,9 @@ function render() {
   const width = stage.clientWidth;
   const height = stage.clientHeight;
   const ratio = 1662 / 946;
-  const wide = Math.min(width * (width < 650 ? .86 : .72), height * .73 * ratio);
+  const target = slot.getBoundingClientRect();
+  const bounds = stage.getBoundingClientRect();
+  const wide = target.width - 16;
   const w = mix(width, wide, t);
   const h = mix(height, wide / ratio, t);
   const border = 8 * t;
@@ -38,7 +43,7 @@ function render() {
   // The proposal is at (48%, 80%) in the source. Keep it above the opening title.
   const startX = Math.min(0, Math.max(width - startImageWidth, width * .5 - startImageWidth * .48));
   const startY = Math.min(0, Math.max(height - startImageWidth / ratio, height * openingY - startImageWidth / ratio * proposalY));
-  print.style.cssText = 'left:' + px((width-w)/2-border) + ';top:' + px((height-h-border-footer)/2) + ';padding:' + px(border) + ' ' + px(border) + ' 0';
+  print.style.cssText = 'left:' + px((target.left - bounds.left) * t) + ';top:' + px((target.top - bounds.top) * t) + ';padding:' + px(border) + ' ' + px(border) + ' 0';
   photoWindow.style.width = px(w);
   photoWindow.style.height = px(h);
   image.style.width = px(imageWidth);
@@ -46,6 +51,8 @@ function render() {
   caption.style.cssText = 'height:' + px(footer) + ';padding:0;display:block;line-height:' + px(footer) + ';opacity:' + t + ';overflow:hidden';
   const opacity = Math.max(0, 1 - t * 2);
   intro.style.opacity = opacity;
+  intro.inert = opacity === 0;
+  story.style.opacity = Math.max(0, (t - .55) / .45);
   shade.style.opacity = opacity;
   button.hidden = opacity === 0;
 }
@@ -59,7 +66,8 @@ function schedule() {
 
 function configure() {
   root.classList.toggle('animated', !motion.matches);
-  for (const element of [print, photoWindow, image, caption, intro, shade]) element.removeAttribute('style');
+  for (const element of [print, photoWindow, image, caption, intro, shade, story]) element.removeAttribute('style');
+  intro.inert = false;
   button.hidden = motion.matches;
   render();
 }
@@ -69,6 +77,15 @@ button.addEventListener('click', () => {
   window.scrollTo(0, top + distance);
   caption.tabIndex = -1;
   caption.focus({preventScroll:true});
+});
+document.querySelector('header').addEventListener('click', event => {
+  if (event.target.closest('a')) menu.open = false;
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.open) {
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  }
 });
 addEventListener('scroll', schedule, {passive:true});
 addEventListener('resize', schedule);
