@@ -9,26 +9,86 @@
   <script src="./hero.js" defer></script>
 </head>
 <body>
-  <header><a class="monogram" href="#home" aria-label="Olivia and Tian, home">O <i>&amp;</i> T</a><a class="navlink" href="#details">Wedding details</a></header>
+  <header>
+    <a class="monogram" href="#home" aria-label="Olivia and Tian, home">O <i>&amp;</i> T</a>
+    <nav class="site-nav" aria-label="Wedding navigation">
+      <div class="wide-links"><a href="#story">Our Story</a>
+<a href="#weekend">Weekend</a>
+<a href="#stay">Stay &amp; Travel</a>
+<a href="#explore">Explore</a>
+<a href="#registry">Registry</a></div>
+      <details class="mobile-menu"><summary>
+          <span class="menu-icon" aria-hidden="true"></span>
+          <span class="menu-label">Menu</span><span class="close-label">Close</span>
+        </summary><div class="menu-panel"><a href="#story">Our Story</a>
+<a href="#weekend">Weekend</a>
+<a href="#stay">Stay &amp; Travel</a>
+<a href="#explore">Explore</a>
+<a href="#registry">Registry</a></div></details>
+      <div class="rsvp-link"><a href="#rsvp">RSVP</a></div>
+    </nav>
+  </header>
   <main id="home">
     <section class="reveal" aria-labelledby="names">
-      <div class="stage">
+      <span id="story" class="story-anchor" tabindex="-1" aria-label="Our Story"></span>
+      <div class="stage"><div class="story-layout">
+        <div class="story-copy"><h2>Our Story</h2><p>We met freshman year in 2018. We graduated from Georgia Tech in 2022 and moved to Wisconsin for work. Our two cats joined us in 2023, and in 2024 we traveled to China together.</p><p>In 2025, we got engaged out on the ice in Madison. On July 17, 2027, we’ll get married at Pemaquid Point.</p></div>
+        <div class="photo-slot">
         <figure class="print">
           <div class="window"><img src="./proposal.webp" width="1662" height="946" alt="A proposal on the frozen lake beneath the Madison skyline." fetchpriority="high"></div>
-          <figcaption>Jul 17, 2027 <span>/</span> Bristol, ME</figcaption>
-        </figure>
+          <figcaption>Madison proposal <span>/</span> 2025</figcaption>
+        </figure></div></div>
         <div class="shade"></div>
         <div class="intro">
-          <div><h1 id="names">Olivia <i>&amp;</i> Tian</h1><p class="dateline">Jul 17, 2027 <span>/</span> Bristol, ME</p></div>
+          <div><h1 id="names">Olivia <i>&amp;</i> Tian</h1><p class="dateline">Jul 17, 2027 <span>/</span> Bristol, ME</p><a class="weekend-jump" href="#weekend">Weekend details</a></div>
           <button type="button" hidden>See the full photo</button>
         </div>
       </div>
     </section>
-    <section class="details" id="details" aria-labelledby="details-heading">
-      <h2 id="details-heading">Wedding details</h2>
-      <div class="facts"><div><h3>When</h3><p><time datetime="2027-07-17">Saturday, July 17, 2027</time></p></div>
-      <div><h3>Where</h3><p>Bristol, Maine</p></div>
-      <a href="./wedding.ics" download>Add to calendar</a></div>
+    <section class="memory-album" id="album" aria-labelledby="album-heading">
+      <div class="album-sheet">
+        <h2 id="album-heading">Our photo album</h2>
+        <div class="album-prints">
+          <div class="album-pair">
+            <figure class="album-print keepsake graduation">
+              <img src="./graduation.webp" width="900" height="1350" loading="lazy" decoding="async" alt="Olivia and Tian in graduation caps beside the Georgia Tech historical marker.">
+              <figcaption>2022 · Georgia Tech graduation</figcaption>
+            </figure>
+            <figure class="album-print keepsake cats">
+              <div class="cat-portrait"><img src="./cats.webp" width="1280" height="960" loading="lazy" decoding="async" alt="Our orange tabby and gray cat looking at the camera, side by side."></div>
+              <figcaption>2023 · Our cats came home</figcaption>
+            </figure>
+          </div>
+          <figure class="album-print trip">
+            <img src="./china.webp" width="990" height="1320" loading="lazy" decoding="async"
+                 alt="Olivia and Tian together on a bridge in China beside a carved stone lion.">
+            <figcaption>2024 · Our trip to China</figcaption>
+          </figure>
+        </div>
+      </div>
     </section>
-  </main>
+    <section class="guide venue" id="weekend" tabindex="-1">
+      <div class="venue-text">
+        <h2>Weekend</h2>
+        <div class="venue-location">
+          <h3><time datetime="2027-07-17">Saturday, July 17, 2027</time></h3>
+          <p class="place">Pemaquid Point</p>
+          <p>Bristol, Maine</p>
+        </div>
+        <div class="venue-logistics">
+          <p>Ceremony and reception times will be shared here.</p>
+          <a href="./wedding.ics" download>Add to calendar</a>
+          <details class="question"><summary>Where can I stay?</summary><p>See <a href="#stay">Stay &amp; Travel</a> for nearby lodging.</p></details>
+          <details class="question"><summary>What’s nearby?</summary><p>Visit <a href="#explore">Explore</a> for things to do around the peninsula.</p></details>
+        </div>
+      </div>
+      <figure class="venue-photo"><img src="./pemaquid-point.webp" width="990" height="1320" loading="lazy" alt="Pemaquid Point Lighthouse above granite ledges, reflected in a pool of water."></figure>
+    </section>
+    <section class="guide info" id="stay" tabindex="-1"><h2>Stay &amp; Travel</h2><div class="guide-body"><section><h3>Where to stay</h3><p>Look for lodging around Bristol and New Harbor on the Pemaquid Peninsula.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=lodging+near+Bristol+Maine">Browse nearby lodging on the map</a></section>
+<section><h3>Getting there</h3><p>Bristol is on the coast of Maine. Use the town map to plan your trip to the area.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Bristol+Maine">Find Bristol on the map</a></section></div></section>
+    <section class="guide info" id="explore" tabindex="-1"><h2>Explore</h2><div class="guide-body"><section><h3>Pemaquid Point Lighthouse Park</h3><p>Head out to the point for the lighthouse and an Atlantic view. The town’s guide lists park hours and tower visiting information.</p><a href="https://www.bristolmaine.org/304/Pemaquid-Point-Lighthouse-Park">Plan a lighthouse visit</a></section>
+<section><h3>Pemaquid Beach Park</h3><p>Spend a few hours by the water in New Harbor. There are picnic tables and changing rooms at the park.</p><a href="https://www.bristolmaine.org/305/Pemaquid-Beach-Park">Plan a beach afternoon</a></section></div></section>
+    <section class="guide info" id="registry" tabindex="-1"><h2>Registry</h2><div class="guide-body"><section><h3>Gifts</h3><p>Registry details will be shared here closer to the wedding.</p></section></div></section>
+    <section class="guide info" id="rsvp" tabindex="-1"><h2>RSVP</h2><div class="guide-body"><section><h3>RSVPs will open later</h3><p>Please check back here to reply. In the meantime, save the date for Saturday, July 17, 2027.</p><a href="./wedding.ics" download>Add to calendar</a></section></div></section>
+  </main><footer>Olivia &amp; Tian <span>/</span> July 17, 2027</footer>
 </body></html>
