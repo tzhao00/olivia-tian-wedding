@@ -9,7 +9,6 @@ const intro = stage.querySelector('.intro');
 const shade = stage.querySelector('.shade');
 const button = stage.querySelector('button');
 const slot = stage.querySelector('.photo-slot');
-const story = stage.querySelector('.story-copy');
 const menu = document.querySelector('.mobile-menu');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const distance = 160;
@@ -23,6 +22,16 @@ function render() {
   // The sticky header stays visible while the hero uses the first part of the page scroll.
   const headerHeight = document.querySelector('header').offsetHeight;
   const progress = Math.min(1, Math.max(0, (headerHeight - reveal.getBoundingClientRect().top) / distance));
+  if (progress === 1) {
+    if (stage.classList.contains('in-motion')) {
+      stage.classList.remove('in-motion');
+      clearFrameStyles();
+    }
+    intro.inert = true;
+    button.hidden = true;
+    return;
+  }
+  stage.classList.add('in-motion');
   const t = progress * progress * (3 - 2 * progress);
   const width = stage.clientWidth;
   const height = stage.clientHeight;
@@ -52,7 +61,6 @@ function render() {
   const opacity = Math.max(0, 1 - t * 2);
   intro.style.opacity = opacity;
   intro.inert = opacity === 0;
-  story.style.opacity = Math.max(0, (t - .55) / .45);
   shade.style.opacity = opacity;
   button.hidden = opacity === 0;
 }
@@ -64,9 +72,40 @@ function schedule() {
   }
 }
 
+function clearFrameStyles() {
+  for (const element of [print, photoWindow, image, caption, intro, shade]) {
+    element.removeAttribute('style');
+  }
+}
+
+// Older single-page downloads position the print absolutely even after the reveal.
+// Supply the settled layout when this script is uploaded on its own.
+function supportEarlierStylesheet() {
+  if (motion.matches || getComputedStyle(print).position !== 'absolute' ||
+      document.getElementById('story-layout-compat')) return;
+  const style = document.createElement('style');
+  style.id = 'story-layout-compat';
+  style.textContent = `
+    .animated .reveal { height:auto; padding-bottom:230px; }
+    .animated .stage { height:auto; min-height:calc(100svh - var(--head)); }
+    .animated .story-layout { padding-block:2rem; }
+    .in-motion .story-copy { visibility:hidden; }
+    .animated .stage:not(.in-motion) .photo-slot { padding:0; }
+    .animated .stage:not(.in-motion) .photo-slot::before { display:none; }
+    .animated .stage:not(.in-motion) .print { position:static; padding:8px 8px 0; width:100%; }
+    .animated .stage:not(.in-motion) .window { aspect-ratio:1662 / 946; }
+    .animated .stage:not(.in-motion) .window img { position:static; width:100%; height:auto; }
+    .animated .stage:not(.in-motion) .intro,
+    .animated .stage:not(.in-motion) .shade { visibility:hidden; }
+  `;
+  document.head.append(style);
+}
+
 function configure() {
   root.classList.toggle('animated', !motion.matches);
-  for (const element of [print, photoWindow, image, caption, intro, shade, story]) element.removeAttribute('style');
+  stage.classList.remove('in-motion');
+  clearFrameStyles();
+  supportEarlierStylesheet();
   intro.inert = false;
   button.hidden = motion.matches;
   render();
