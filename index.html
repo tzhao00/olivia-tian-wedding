@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f7f5eb">
   <title>Olivia &amp; Tian · July 17, 2027</title>
-  <link rel="stylesheet" href="./style.css?v=5a4fb2ef2b">
-  <script src="./hero.js?v=2d2ae5f27c" defer></script>
+  <link rel="stylesheet" href="./style.css?v=2ac9fb0f43">
+  <link rel="preload" as="image" href="./proposal-opening.webp">
+  <script src="./hero.js?v=d7efc663cd" defer></script>
 </head>
 <body>
   <header>
@@ -31,7 +32,15 @@
   <main id="home">
     <section class="reveal" aria-labelledby="names">
       <span id="story" class="story-anchor" tabindex="-1" aria-label="Our Story"></span>
-      <div class="stage"><div class="story-layout">
+      <div class="stage">
+        <figure class="moving-print" aria-hidden="true">
+          <div class="window"><div class="photo-stack">
+            <img src="./proposal.webp" width="1662" height="946" alt="">
+            <img class="opening-detail" src="./proposal-opening.webp" width="1672" height="941" alt="">
+          </div></div>
+          <figcaption>Madison proposal <span>/</span> 2025</figcaption>
+        </figure>
+        <div class="story-layout">
         <div class="story-copy"><h2>Our Story</h2><p>We met freshman year in 2018. We graduated from Georgia Tech in 2022 and moved to Wisconsin for work. Our two cats joined us in 2023, and in 2024 we traveled to China together.</p><p>In 2025, we got engaged out on the ice in Madison. On July 17, 2027, we’ll get married at Pemaquid Point.</p></div>
         <div class="photo-slot">
         <figure class="print">
@@ -41,7 +50,7 @@
         <div class="shade" hidden></div>
         <div class="intro">
           <div><h1 id="names">Olivia <i>&amp;</i> Tian</h1><p class="dateline">Jul 17, 2027 <span>/</span> Bristol, ME</p><a class="weekend-jump" href="#weekend">Weekend details</a></div>
-          <button type="button" hidden>See the full photo</button>
+          <a class="reveal-link" href="#story">See the full photo</a>
         </div>
       </div>
     </section>

@@ -8,40 +8,32 @@
   const caption = frame.querySelector('figcaption');
   const intro = stage.querySelector('.intro');
   const shade = stage.querySelector('.shade');
-  const button = intro.querySelector('button');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const fullPhotoLink = intro.querySelector('.reveal-link');
   const phone = matchMedia('(max-width: 42rem)');
-  const distance = 160;
+  const hold = document.createElement('div');
+  hold.setAttribute('aria-hidden', 'true');
+  reveal.append(hold);
+  let distance;
   const ratio = 1662 / 946;
   const mix = (a, b, t) => a + (b - a) * t;
   const px = n => n + 'px';
 
-  // Animate a decorative copy. The real print always occupies its final grid cell.
-  const overlay = frame.cloneNode(true);
-  overlay.className = 'moving-print';
-  overlay.hidden = true;
-  overlay.setAttribute('aria-hidden', 'true');
+  const overlay = stage.querySelector('.moving-print');
   const viewport = overlay.querySelector('.window');
-  const image = viewport.querySelector('img');
-  image.alt = '';
+  const photos = viewport.querySelector('.photo-stack');
+  const opening = photos.querySelector('.opening-detail');
   const label = overlay.querySelector('figcaption');
-  stage.insertBefore(overlay, shade);
-  // A real block below the sticky stage provides scrolling room after the zoom.
-  const hold = document.createElement('div');
-  hold.setAttribute('aria-hidden', 'true');
-  reveal.append(hold);
-  reveal.style.paddingBottom = '0';
   let scheduled = false;
 
   function draw() {
     scheduled = false;
     const offset = header.offsetHeight - reveal.getBoundingClientRect().top;
     const progress = Math.min(1, Math.max(0, offset / distance));
-    const moving = !motion.matches && progress < 1;
+    const moving = offset < distance - 1;
     stage.classList.toggle('revealing', moving);
     overlay.hidden = !moving;
-    intro.hidden = !moving && !motion.matches;
-    button.hidden = !moving;
+    intro.hidden = !moving;
+    fullPhotoLink.hidden = !moving;
     shade.hidden = !moving;
     if (!moving) {
       intro.style.removeProperty('opacity');
@@ -66,8 +58,10 @@
       px((target.left - destination.left) * t) + ' 0';
     viewport.style.width = px(mix(width, target.width, t));
     viewport.style.height = px(mix(height, target.height, t));
-    image.style.width = px(mix(initialWidth, target.width, t));
-    image.style.transform = 'translate(' + px(left * (1 - t)) + ', ' + px(top * (1 - t)) + ')';
+    photos.style.width = px(mix(initialWidth, target.width, t));
+    photos.style.transform = 'translate(' + px(left * (1 - t)) + ', ' + px(top * (1 - t)) + ')';
+    const fade = Math.min(1, Math.max(0, (progress - .12) / .56));
+    opening.style.opacity = 1 - fade * fade * (3 - 2 * fade);
     label.style.height = px(caption.offsetHeight * t);
     label.style.opacity = t;
     const opacity = Math.max(0, 1 - t * 2);
@@ -84,21 +78,14 @@
   }
 
   function configure() {
-    reveal.classList.toggle('scroll-reveal', !motion.matches);
-    hold.hidden = motion.matches;
+    distance = Math.min(480, Math.max(240, Math.round(document.documentElement.clientHeight * .425)));
+    reveal.style.setProperty('--zoom-distance', px(distance));
     hold.style.height = phone.matches
-      ? 'calc(160px + clamp(18rem, 65svh, 38rem))'
-      : '230px';
+      ? 'calc(var(--zoom-distance) + clamp(9rem, 32.5svh, 19rem))'
+      : 'calc(var(--zoom-distance) + 35px)';
     draw();
   }
 
-  button.addEventListener('click', () => {
-    const top = scrollY + reveal.getBoundingClientRect().top - header.offsetHeight;
-    window.scrollTo(0, top + distance);
-    draw();
-    caption.tabIndex = -1;
-    caption.focus({preventScroll:true});
-  });
   header.addEventListener('click', e => {
     if (e.target.closest('a')) menu.open = false;
   });
@@ -109,9 +96,9 @@
     }
   });
   addEventListener('scroll', schedule, {passive:true});
-  addEventListener('resize', schedule);
-  phone.addEventListener('change', configure);
-  motion.addEventListener('change', configure);
+  addEventListener('resize', configure);
+  addEventListener('pageshow', configure);
   if (document.fonts) document.fonts.ready.then(schedule);
+  reveal.classList.add('scroll-reveal');
   configure();
 })();

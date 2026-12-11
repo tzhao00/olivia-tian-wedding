@@ -94,8 +94,8 @@ footer {
 .reveal { position:relative; background:radial-gradient(ellipse at 40% 20%,#e1e7df,#c7d2c8); }
 .story-anchor { position:absolute; top:0; padding:0; }
 .stage { position:relative; display:flex; flex-direction:column-reverse; align-items:center; justify-content:center; padding:2rem 0; }
-.scroll-reveal { padding-bottom:230px; }
-.scroll-reveal .story-anchor { top:160px; }
+.scroll-reveal { padding-bottom:0; overflow-anchor:none; }
+.scroll-reveal .story-anchor { top:var(--zoom-distance); }
 .scroll-reveal .stage { position:sticky; top:var(--head); min-height:calc(100svh - var(--head)); }
 .story-layout { display:grid; width:min(88%,77rem); grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr); gap:6%; align-items:center; }
 .story-copy h2, .guide h2 { font:400 clamp(3rem,6vw,5.8rem)/1.06 var(--serif); }
@@ -115,16 +115,68 @@ footer {
 .dateline { margin:.85rem 0 0; }
 .scroll-reveal .intro { position:absolute; inset:auto 5vw 6%; padding:0; text-align:left; display:flex; align-items:flex-end; justify-content:space-between; color:var(--paper); gap:1rem; }
 .scroll-reveal h1 { font-size:clamp(3rem,6.2vw,6.8rem); }
-.intro button { padding:.85em 1.35em; border:1px solid #fcfaedbb; border-radius:2rem; background:#253835cc; color:var(--paper); font:inherit; cursor:pointer; }
+.intro .reveal-link { display:inline-block; text-decoration:none; padding:.85em 1.35em; border:1px solid #fcfaedbb; border-radius:2rem; background:#253835cc; color:var(--paper); font:inherit; cursor:pointer; }
 .weekend-jump { display:inline-block; margin-top:.7rem; text-underline-offset:.28em; }
 .monogram span { padding:0; }
 .mobile-names { display:none; }
 @media (max-width:42rem) {
   .monogram .initials,.intro > div { display:none; }
   .monogram .mobile-names { display:inline; font-size:clamp(1.15rem,5vw,1.55rem); }
-  .intro:has(button[hidden]) { padding:0; }
+  .intro:has(.reveal-link[hidden]) { padding:0; }
   .scroll-reveal .intro { justify-content:center; }
 }
+/* The opening exists in the document before the scroll script starts. */
+.photo-stack { position:absolute; top:0; left:0; }
+.moving-print .photo-stack > img:first-child { position:static; width:100%; }
+.moving-print .opening-detail { left:33.51384%; top:65.32770%; width:29.06137%; }
+.reveal:not(.scroll-reveal) { --opening-height:calc(100svh - var(--head)); }
+.reveal:not(.scroll-reveal) .stage {
+  display:grid; grid-template-columns:minmax(0,1fr);
+  grid-template-rows:var(--opening-height) auto; padding:0;
+}
+.reveal:not(.scroll-reveal) .moving-print {
+  grid-area:1/1; position:relative; width:100%; height:100%; padding:0;
+}
+.reveal:not(.scroll-reveal) .moving-print .window { height:100%; }
+.reveal:not(.scroll-reveal) .moving-print figcaption { display:none; }
+.reveal:not(.scroll-reveal) .photo-stack {
+  width:max(260vw,calc((100svh - var(--head)) * 4.92));
+  left:50%; top:44%; transform:translate(-48%,-80%);
+}
+.reveal:not(.scroll-reveal) .intro {
+  position:relative; grid-area:1/1; align-self:end; width:100%;
+  display:flex; align-items:end; justify-content:space-between; gap:1rem;
+  padding:3rem 5vw 2rem; text-align:left; color:var(--paper);
+  background:linear-gradient(transparent,#142629dc);
+}
+.reveal:not(.scroll-reveal) .story-layout { grid-area:2/1; margin:3rem auto; }
+.reveal:not(.scroll-reveal) .story-anchor { top:var(--opening-height); }
+@media (max-width:42rem) {
+  .reveal:not(.scroll-reveal) .intro { justify-content:center; }
+}
+/* A native scroll timeline also pulls back the image when the script is unavailable. */
+@supports (animation-timeline:scroll()) {
+  .reveal:not(.scroll-reveal) .stage { grid-template-rows:calc(var(--opening-height) + 35svh) auto; }
+  .reveal:not(.scroll-reveal) .story-anchor { top:calc(var(--opening-height) + 35svh); }
+  .reveal:not(.scroll-reveal) .moving-print {
+    position:sticky; top:var(--head); align-self:start; height:var(--opening-height);
+  }
+  .reveal:not(.scroll-reveal) .intro {
+    align-self:start; margin-top:calc(var(--opening-height) - 11rem);
+  }
+  .reveal:not(.scroll-reveal) .photo-stack,
+  .reveal:not(.scroll-reveal) .opening-detail {
+    animation:opening-pullback linear both;
+    animation-timeline:scroll(root block);
+    animation-range:0px 35svh;
+  }
+  .reveal:not(.scroll-reveal) .opening-detail { animation-name:opening-fade; }
+}
+@keyframes opening-pullback {
+  to { width:100vw; left:50%; top:50%; transform:translate(-50%,-50%); }
+}
+@keyframes opening-fade { 20% { opacity:1; } to { opacity:0; } }
+
 .guide { padding:clamp(3rem,7vw,7rem) max(6vw, calc((100% - 77rem)/2)); border-bottom:1px solid #cbd0c5; }
 .guide h2 { margin:0 0 1.5rem; }
 .guide a { text-underline-offset:.28em; }
